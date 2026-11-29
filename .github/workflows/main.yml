@@ -11,8 +11,14 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: 8.9}
-      - run: gradle assembleDebug
+      - name: Build
         working-directory: RbxLauncher
+        run: gradle assembleDebug --console=plain --warn 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
+      - name: Show errors
+        if: failure()
+        run: |
+          sed -n '/What went wrong/,/Try:/p' build.log | head -40
+          grep -E "^e: " build.log | head -20
       - uses: actions/upload-artifact@v4
         with:
           name: app
