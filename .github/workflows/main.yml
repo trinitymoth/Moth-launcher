@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip RbxLauncher.zip
+      - name: Fix missing import
+        run: |
+          sed -i 's/^import androidx.compose.foundation.Image$/import androidx.compose.foundation.Image\nimport androidx.compose.foundation.isSystemInDarkTheme/' RbxLauncher/app/src/main/java/com/example/rbxlauncher/MainActivity.kt
       - run: printf "android.useAndroidX=true\nandroid.suppressUnsupportedCompileSdk=35\norg.gradle.jvmargs=-Xmx3g\n" > RbxLauncher/gradle.properties
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
