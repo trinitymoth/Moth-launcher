@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip RbxLauncher.zip
+      - run: printf "android.useAndroidX=true\nandroid.suppressUnsupportedCompileSdk=35\norg.gradle.jvmargs=-Xmx3g\n" > RbxLauncher/gradle.properties
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
